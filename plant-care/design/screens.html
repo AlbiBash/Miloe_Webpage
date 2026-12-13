@@ -1,0 +1,98 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#ddd;font-family:-apple-system,"SF Pro Display","Helvetica Neue",Arial,sans-serif;color:#1c2a21;display:flex;gap:40px;padding:40px}
+.phone{width:390px;height:844px;border-radius:44px;overflow:hidden;position:relative;flex:none;box-shadow:0 20px 50px rgba(0,0,0,.2)}
+.status{height:47px;display:flex;justify-content:space-between;align-items:flex-end;padding:0 30px 6px;font-weight:600;font-size:15px}
+.tab{background:inherit;position:absolute;bottom:0;left:0;right:0;height:84px;display:flex;justify-content:space-around;padding-top:10px;font-size:10px;border-top:1px solid rgba(0,0,0,.08)}
+.tab div{text-align:center;color:#8a968e}.tab .on{color:#2f7d4f;font-weight:600}.tab i{display:block;font-size:22px;font-style:normal;margin-bottom:2px}
+.fab{position:absolute;right:20px;bottom:100px;width:58px;height:58px;border-radius:29px;background:#2f7d4f;color:#fff;font-size:32px;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(47,125,79,.4)}
+h1{font-size:30px;letter-spacing:-.5px}
+.chip{display:inline-block;font-size:11px;font-weight:600;padding:3px 9px;border-radius:99px}
+.ok{background:#dff3e5;color:#1f6a3d}.warn{background:#fdeccb;color:#8a5a00}.bad{background:#fbd9d4;color:#a3281a}
+/* A */
+#A{background:#f6f3ec}
+#A .hd{padding:8px 22px 14px}#A .hd p{color:#6c786f;font-size:14px;margin-bottom:2px}
+.card{background:#fff;border-radius:22px;margin:0 18px 14px;display:flex;gap:14px;padding:12px;box-shadow:0 2px 10px rgba(40,50,40,.06)}
+.card .img{width:92px;height:92px;border-radius:16px;flex:none;overflow:hidden}
+.card h3{font-size:17px;margin-bottom:2px}.card small{color:#7b867f;font-size:12.5px;display:block;margin-bottom:8px}
+.mini{display:flex;gap:10px;font-size:12px;color:#44514a;margin-top:8px}
+.bar{height:6px;border-radius:3px;background:#e8ece8;margin-top:6px;overflow:hidden}.bar b{display:block;height:100%;background:#4aa56a}
+/* B */
+#B{background:#fff}
+.hero{margin:2px 18px 12px;border-radius:28px;background:linear-gradient(160deg,#2f7d4f,#1f5c3a);color:#fff;padding:20px;position:relative;overflow:hidden;height:150px}
+.hero p{opacity:.8;font-size:13px}.hero h2{font-size:24px;margin:2px 0 8px;width:210px;line-height:1.15}
+.hero .btn{background:#fff;color:#1f5c3a;font-weight:600;font-size:13px;padding:8px 14px;border-radius:99px;display:inline-block}
+.hero svg{position:absolute;right:-10px;bottom:-30px}
+.sec{padding:0 22px;font-size:17px;font-weight:700;margin:8px 0 10px;display:flex;justify-content:space-between}.sec span{font-weight:500;color:#2f7d4f;font-size:13px}
+.task{margin:0 18px 8px;background:#f4f7f4;border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:12px;font-size:14px}
+.task .ic{width:36px;height:36px;border-radius:12px;background:#dff3e5;display:flex;align-items:center;justify-content:center;font-size:18px}
+.task b{display:block}.task small{color:#7b867f}
+.sens{display:flex;gap:10px;padding:0 18px;margin-bottom:12px}.sens div{flex:1;background:#f4f7f4;border-radius:16px;padding:10px 6px;text-align:center}
+.sens b{font-size:16px;display:block}.sens small{font-size:10.5px;color:#7b867f}
+.row{display:flex;gap:12px;padding:0 18px;overflow:hidden}.sm{width:112px;flex:none}.sm .img{height:104px;border-radius:18px;overflow:hidden;margin-bottom:6px}.sm b{font-size:14px;display:block}.sm small{color:#7b867f;font-size:12px}
+/* C */
+#C{background:#12201a;color:#e9f1ec}
+#C .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 18px}
+.g{border-radius:24px;background:#1b3027;overflow:hidden;position:relative}.g .img{height:150px}.g .t{padding:10px 12px 12px}.g b{font-size:15px;display:block}.g small{font-size:11.5px;color:#93a89b}
+.g .drop{position:absolute;top:10px;left:10px}
+.pillrow{display:flex;gap:8px;padding:0 18px 14px}.pill{padding:7px 14px;border-radius:99px;background:#1b3027;font-size:13px;color:#93a89b}.pill.on{background:#5fd18a;color:#0c2016;font-weight:600}
+#C .tab{background:#12201a;border-color:#ffffff14}#C .tab .on{color:#5fd18a}
+</style></head><body>
+
+<script>
+const leaf=(c1,c2)=>`<svg viewBox="0 0 200 200" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"><rect width="200" height="200" fill="${c2}"/><ellipse cx="100" cy="190" rx="60" ry="10" fill="#0002"/>
+<path d="M70 150h60l-8 42H78z" fill="#c4764a"/><rect x="66" y="144" width="68" height="12" rx="4" fill="#d98a5c"/>
+<g fill="${c1}"><path d="M100 146C60 130 40 90 56 56c34 10 52 44 44 90z"/><path d="M100 146c40-16 62-56 44-92-36 12-54 46-44 92z"/><path d="M100 146C86 110 88 70 100 34c14 36 14 76 0 112z" fill="#fff2"/><path d="M100 146C86 110 88 70 100 34c14 36 14 76 0 112z"/></g>
+<path d="M100 146V60M100 120L72 84M100 120l28-36" stroke="#0003" stroke-width="2" fill="none"/></svg>`;
+const snake=(c2)=>`<svg viewBox="0 0 200 200" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"><rect width="200" height="200" fill="${c2}"/>
+<path d="M70 150h60l-8 42H78z" fill="#e8e3da"/><rect x="66" y="144" width="68" height="12" rx="4" fill="#f4f0e8"/>
+<path d="M82 148C70 100 76 50 84 24c12 30 20 80 6 124z" fill="#3e7d4a"/><path d="M100 148c-6-50 0-100 12-130 12 40 8 90-4 130z" fill="#2f6a3c"/><path d="M118 148c0-40 10-70 28-92 4 34-4 70-18 92z" fill="#4a8d58"/>
+<path d="M84 60l8 4M82 90l9 4M80 120l10 4M104 50l8-2M102 84l9-3M102 118l9-2" stroke="#9ed3a6" stroke-width="3" stroke-linecap="round"/></svg>`;
+const succ=(c2)=>`<svg viewBox="0 0 200 200" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"><rect width="200" height="200" fill="${c2}"/>
+<path d="M66 140h68l-8 52H74z" fill="#3b4a5a"/><rect x="62" y="134" width="76" height="12" rx="4" fill="#4b5d70"/>
+<g fill="#7fc29b"><ellipse cx="100" cy="120" rx="16" ry="30" transform="rotate(-40 100 120)"/><ellipse cx="100" cy="120" rx="16" ry="30" transform="rotate(40 100 120)"/><ellipse cx="100" cy="118" rx="16" ry="32" fill="#98d4af"/><ellipse cx="100" cy="116" rx="9" ry="20" fill="#b6e4c5"/></g></svg>`;
+const pothos=(c2)=>`<svg viewBox="0 0 200 200" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"><rect width="200" height="200" fill="${c2}"/>
+<path d="M64 120h72l-8 72H72z" fill="#b9a68a"/><rect x="60" y="114" width="80" height="12" rx="4" fill="#cdbb9f"/>
+<g fill="#5aa86a"><path d="M70 116c-30-10-34-40-24-52 24 4 36 28 24 52z"/><path d="M130 116c30-10 34-40 24-52-24 4-36 28-24 52z"/><path d="M100 112c-16-24-12-52 0-66 12 14 16 42 0 66z" fill="#74bf82"/><path d="M60 124c-14 20-10 44 0 56 10-18 12-40 0-56z"/><path d="M140 124c14 24 8 46-2 60-8-20-10-42 2-60z" fill="#74bf82"/></g></svg>`;
+const sensor=`<svg viewBox="0 0 80 80" width="30" height="30"><rect x="30" y="4" width="20" height="44" rx="6" fill="#4b5d70"/><rect x="36" y="48" width="8" height="28" fill="#9aa8b6"/><circle cx="40" cy="20" r="6" fill="#5fd18a"/></svg>`;
+const S={A:[
+ ['Monstera deliciosa','Living room · bright indirect',leaf('#2f8f57','#e7efe3'),'ok','Healthy',72,'22°','58%','6.4','High'],
+ ['Snake plant','Bedroom · low light',snake('#efe9dc'),'warn','Water soon',34,'21°','31%','6.8','Low'],
+ ['Golden pothos','Kitchen · medium light',pothos('#e4ecf0'),'bad','Overwatered?',91,'20°','84%','5.9','Med']],};
+const card=(p)=>`<div class="card"><div class="img">${p[2]}</div><div style="flex:1"><div style="display:flex;justify-content:space-between;align-items:flex-start"><h3>${p[0]}</h3></div><small>${p[1]}</small><span class="chip ${p[3]}">${p[4]}</span>
+<div class="mini"><span>🌡 ${p[6]}</span><span>💧 ${p[7]}</span><span>pH ${p[8]}</span></div><div class="bar"><b style="width:${p[5]}%"></b></div></div></div>`;
+document.body.insertAdjacentHTML('beforeend',`
+<div class="phone" id="A"><div class="status"><span>9:41</span><span>●●● ▮</span></div>
+<div class="hd"><p>Sunday, 13 Dec</p><h1>My Plants 🌿</h1></div>
+<div style="padding:0 18px 12px;display:flex;gap:8px"><span class="chip ok" style="font-size:12px;padding:6px 12px">All · 6</span><span class="chip" style="background:#fff;font-size:12px;padding:6px 12px">Needs water · 2</span><span class="chip" style="background:#fff;font-size:12px;padding:6px 12px">Risks · 1</span></div>
+${S.A.map(card).join('')}
+<div class="card" style="opacity:.9"><div class="img">${succ('#e9e4f0')}</div><div style="flex:1"><h3>Echeveria</h3><small>Windowsill · full sun</small><span class="chip ok">Healthy</span><div class="mini"><span>🌡 24°</span><span>💧 18%</span><span>pH 6.6</span></div><div class="bar"><b style="width:18%"></b></div></div></div>
+<div class="fab">＋</div>
+<div class="tab"><div class="on"><i>🌱</i>Plants</div><div><i>📅</i>Care</div><div><i>📷</i>Scan</div><div><i>⚙️</i>Settings</div></div></div>
+
+<div class="phone" id="B"><div class="status"><span>9:41</span><span>●●● ▮</span></div>
+<div style="padding:4px 22px 12px;display:flex;justify-content:space-between;align-items:center"><div><p style="color:#6c786f;font-size:14px">Good morning</p><h1 style="font-size:26px">Your garden</h1></div><div style="width:42px;height:42px;border-radius:21px;background:#dff3e5;display:flex;align-items:center;justify-content:center;font-size:20px">🌿</div></div>
+<div class="hero"><p>Today</p><h2>2 plants need water</h2><span class="btn">Log watering</span>
+<svg width="170" height="170" viewBox="0 0 200 200"><g fill="#ffffff22"><path d="M100 190C40 160 20 100 50 40c50 20 70 80 50 150z"/><path d="M110 190c60-30 80-90 50-150-50 20-70 80-50 150z" fill="#ffffff30"/></g></svg></div>
+<div class="sec">Plant health <span>See all</span></div>
+<div class="sens"><div><b>22°C</b><small>Temp</small></div><div><b>54%</b><small>Humidity</small></div><div><b>6.5</b><small>pH</small></div><div><b>Good</b><small>Fertility</small></div></div>
+<div class="sec">Tasks</div>
+<div class="task"><div class="ic">💧</div><div style="flex:1"><b>Water Snake plant</b><small>Last watered 12 days ago</small></div><span class="chip warn">Today</span></div>
+<div class="task"><div class="ic" style="background:#fdeccb">🧪</div><div style="flex:1"><b>Fertilize Monstera</b><small>Liquid NPK · every 3 weeks</small></div><span class="chip ok">Tomorrow</span></div>
+<div class="sec" style="margin-top:14px">Recently added</div>
+<div class="row"><div class="sm"><div class="img">${leaf('#2f8f57','#e7efe3')}</div><b>Monstera</b><small>Healthy</small></div><div class="sm"><div class="img">${snake('#efe9dc')}</div><b>Snake plant</b><small>Water soon</small></div><div class="sm"><div class="img">${pothos('#e4ecf0')}</div><b>Pothos</b><small>Check roots</small></div></div>
+<div class="tab"><div class="on"><i>🏠</i>Home</div><div><i>🌱</i>Plants</div><div><i>📷</i>Scan</div><div><i>📊</i>Insights</div></div></div>
+
+<div class="phone" id="C"><div class="status"><span>9:41</span><span>●●● ▮</span></div>
+<div style="padding:6px 22px 12px;display:flex;justify-content:space-between;align-items:center"><h1>Plants</h1><span class="chip" style="background:#1b3027;color:#5fd18a;font-size:13px;padding:7px 12px">✨ AI analyse</span></div>
+<div class="pillrow"><span class="pill on">All</span><span class="pill">Living room</span><span class="pill">Bedroom</span><span class="pill">Kitchen</span></div>
+<div class="grid">
+<div class="g"><div class="img">${leaf('#43b36f','#1f3a2d')}</div><span class="chip ok drop">💧 3d</span><div class="t"><b>Monstera</b><small>22° · 58% · pH 6.4</small></div></div>
+<div class="g"><div class="img">${snake('#27443a')}</div><span class="chip warn drop">💧 Today</span><div class="t"><b>Snake plant</b><small>21° · 31% · pH 6.8</small></div></div>
+<div class="g"><div class="img">${pothos('#22403f')}</div><span class="chip bad drop">⚠ Risk</span><div class="t"><b>Golden pothos</b><small>20° · 84% · pH 5.9</small></div></div>
+<div class="g"><div class="img">${succ('#2b3a4d')}</div><span class="chip ok drop">💧 9d</span><div class="t"><b>Echeveria</b><small>24° · 18% · pH 6.6</small></div></div>
+</div>
+<div class="fab" style="background:#5fd18a;color:#0c2016">＋</div>
+<div class="tab"><div class="on"><i>🌱</i>Plants</div><div><i>📅</i>Care</div><div><i>📷</i>Scan</div><div><i>⚙️</i>Settings</div></div></div>
+`);
+</script></body></html>
